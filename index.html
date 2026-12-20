@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pecahan Senilai: Petualangan Pizza</title>
+<style>
+:root{--bg:#e6f6ff;--dot:rgba(255,95,162,.2);--card:#fff;--ink:#2b1d4e;--mut:#65578f;--pink:#ff5fa2;--yel:#ffd23f;--blu:#38b6ff;--grn:#2fcf8b;--off:#ffe27a;--ok:#0b7a52;--okb:#d3f8e8;--bad:#b0124a;--badb:#ffdbe9;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171234;--dot:rgba(255,95,162,.14);--card:#251d4f;--ink:#f4efff;--mut:#bdb3ea;--off:#8a7421;--ok:#72eac4;--okb:#0d3a30;--bad:#ff9db8;--badb:#4a1425}}
+:root[data-theme="dark"]{--bg:#171234;--dot:rgba(255,95,162,.14);--card:#251d4f;--ink:#f4efff;--mut:#bdb3ea;--off:#8a7421;--ok:#72eac4;--okb:#0d3a30;--bad:#ff9db8;--badb:#4a1425}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg) radial-gradient(circle,var(--dot) 2.5px,transparent 3px) 0 0/28px 28px;color:var(--ink);font:17px/1.45 "Trebuchet MS","Segoe UI",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:520px;margin:0 auto;padding:14px 14px 110px}
+h1,h2{margin:0 0 8px;line-height:1.1}h2{font-size:21px}
+.hint{color:var(--mut);font-size:15px;margin:0 0 10px}
+.card{background:var(--card);border:3px solid var(--ink);border-radius:26px;box-shadow:0 6px 0 var(--ink);padding:16px;margin-bottom:18px}
+button{font:inherit;color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.chip,.opt,.go,.step button{border:3px solid var(--ink);border-radius:16px;background:var(--card);box-shadow:0 4px 0 var(--ink);padding:8px 14px;font-weight:700}
+.chip:active,.opt:active,.go:active,.step button:active,.tile:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.go{background:var(--yel);width:100%;font-size:19px;margin-top:12px;color:#2b1d4e}
+.go.pk{background:var(--pink);color:#fff}
+.opts{display:grid;gap:10px;margin:12px 0}
+.opt{text-align:left;font-size:19px;min-height:48px}
+.opt.right{background:var(--okb);color:var(--ok)}.opt.wrong{background:var(--badb);color:var(--bad)}
+.say{border-radius:16px;padding:10px 12px;margin-top:10px;background:var(--okb);color:var(--ok)}.say.no{background:var(--badb);color:var(--bad)}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.1;font-weight:700;margin:0 4px}
+.fr i{font-style:normal;padding:0 5px}.fr i:first-child{border-bottom:2px solid currentColor}
+.eq{font-size:22px;text-align:center;margin:12px 0 4px;overflow-x:auto;white-space:nowrap}
+.pair{display:flex;gap:8px;justify-content:space-around;align-items:flex-start}
+.pc{text-align:center;flex:1;font-size:15px;color:var(--mut)}
+.pz{width:100%;max-width:165px}.sl{fill:var(--off);stroke:#8a4b12;stroke-width:1.5}.sl.on{fill:var(--pink)}.tap .sl{cursor:pointer}
+.mas{width:100%;display:block}
+/* welcome */
+#welcome{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 20px;max-width:520px;margin:0 auto;box-sizing:border-box}
+#welcome .big{width:min(60vw,230px)}
+#welcome h1{font-size:clamp(32px,9.5vw,50px);margin:14px 0 6px}
+#welcome h1 b:nth-child(1){color:var(--pink)}#welcome h1 b:nth-child(2){color:var(--blu)}
+#welcome p{color:var(--mut);max-width:34ch}
+#nm{font:inherit;width:100%;max-width:300px;box-sizing:border-box;text-align:center;border:3px solid var(--ink);border-radius:16px;padding:10px;background:var(--card);color:var(--ink);margin-top:6px}
+@media (prefers-reduced-motion:no-preference){#welcome .big{animation:bob 2.2s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-10px) rotate(-3deg)}}}
+/* header */
+.top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.top .m{width:58px;flex:none}
+.bub{flex:1;background:var(--blu);color:#06243a;border:3px solid var(--ink);border-radius:18px 18px 18px 4px;padding:8px 12px;font-size:15px;font-weight:700}
+#stars{flex:none;background:var(--yel);color:#2b1d4e;font-weight:700;border:3px solid var(--ink);border-radius:999px;padding:3px 12px}
+#stars.pop{animation:pp .4s}@keyframes pp{50%{transform:scale(1.25)}}
+@media (prefers-reduced-motion:reduce){#stars.pop{animation:none}}
+/* tabs */
+.tab{display:none}.tab.on{display:block}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:3px solid var(--ink);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav div{display:flex;max-width:520px;margin:0 auto}
+nav button{flex:1;border:0;background:none;padding:8px 2px 10px;font-size:13px;font-weight:700;color:var(--mut)}
+nav button span{display:block;font-size:25px;line-height:1.1}
+nav button[aria-selected="true"]{color:var(--pink);box-shadow:inset 0 4px 0 var(--pink)}
+/* materi */
+.dots{display:flex;gap:6px;justify-content:center;margin:12px 0}.dots i{width:10px;height:10px;border-radius:50%;background:var(--line,#c9bfe9)}.dots i.on{background:var(--pink)}
+.nv{display:flex;gap:10px}.nv .go{margin-top:0}
+.trap{display:grid;gap:8px;margin:10px 0;padding:0;list-style:none}.trap li{background:var(--badb);color:var(--bad);border-radius:14px;padding:8px 12px}
+/* lab */
+.step{display:flex;align-items:center;gap:10px;margin:4px 0 10px}.step b{min-width:2em;text-align:center;font-size:22px}.step span{flex:1}
+.step button{width:46px;height:46px;padding:0;font-size:24px}
+/* games */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tile{border:3px solid var(--ink);border-radius:22px;box-shadow:0 5px 0 var(--ink);padding:16px 8px;font-weight:700;font-size:16px;color:#2b1d4e}
+.tile span{display:block;font-size:38px}
+.c0{background:var(--pink);color:#fff}.c1{background:var(--yel)}.c2{background:var(--blu)}.c3{background:var(--grn)}
+.mg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.mc{aspect-ratio:1;border:3px solid var(--ink);border-radius:16px;background:var(--blu);box-shadow:0 3px 0 var(--ink);display:flex;align-items:center;justify-content:center;padding:2px;font-size:26px;color:#fff;overflow:hidden}
+.mc.up{background:var(--card);color:var(--ink);font-size:15px}.mc.ok{background:var(--okb);color:var(--ok)}
+.pb{border:3px solid var(--ink);border-radius:20px;background:var(--card);box-shadow:0 4px 0 var(--ink);padding:8px;flex:1}
+.q{font-size:20px;margin:6px 0}
+details{margin-top:12px;color:var(--mut)}summary{cursor:pointer;font-weight:700}
+.inp{display:flex;gap:6px;margin:8px 0}.inp input{width:100%;box-sizing:border-box;font:inherit;border:3px solid var(--ink);border-radius:12px;padding:6px;text-align:center;background:var(--card);color:var(--ink)}
+.bk{margin-bottom:10px}
+</style>
+</head>
+<body>
+<div id="welcome">
+ <div class="big" id="mbig"></div>
+ <h1>Selamat datang di <b>Pecahan</b> <b>Senilai</b>!</h1>
+ <p>Aku Pipi si pizza. Yuk belajar bahwa pecahan yang tulisannya beda bisa sama besar, sambil bermain.</p>
+ <input id="nm" maxlength="14" placeholder="Tulis namamu di sini" aria-label="Namamu">
+ <button class="go" id="start">Ayo mulai! 🎉</button>
+</div>
+
+<div id="app" hidden><div class="wrap">
+ <div class="top"><div class="m" id="msm"></div><div class="bub" id="say" aria-live="polite"></div><div id="stars">⭐ 0</div></div>
+ <main>
+  <div class="tab on" id="t0"><div class="card" id="mat"></div></div>
+  <div class="tab" id="t1"><div class="card"><h2>Laboratorium pizza</h2><p class="hint">Ketuk irisan pizza kiri untuk mewarnai. Atur sendiri angkanya.</p><div id="lab"></div></div></div>
+  <div class="tab" id="t2"><div class="card" id="gm"></div></div>
+ </main>
+</div>
+<nav><div id="nav" role="tablist"></div></nav></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const r=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const fr=(a,b)=>`<span class="fr"><i>${a}</i><i>${b}</i></span>`;
+const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(15)}catch(e){}};
+const mas=m=>`<svg viewBox="0 0 100 100" class="mas" role="img" aria-label="Pipi si pizza"><circle cx="50" cy="50" r="46" fill="#ffd23f" stroke="#2b1d4e" stroke-width="4"/><circle cx="24" cy="30" r="8" fill="#ff5fa2"/><circle cx="76" cy="26" r="7" fill="#ff5fa2"/><circle cx="80" cy="72" r="8" fill="#ff5fa2"/><circle cx="22" cy="74" r="6" fill="#ff5fa2"/><circle cx="38" cy="46" r="6" fill="#2b1d4e"/><circle cx="62" cy="46" r="6" fill="#2b1d4e"/><circle cx="40" cy="44" r="2" fill="#fff"/><circle cx="64" cy="44" r="2" fill="#fff"/><circle cx="30" cy="58" r="5" fill="#ff5fa2" opacity=".6"/><circle cx="70" cy="58" r="5" fill="#ff5fa2" opacity=".6"/><path d="${m==='no'?'M40 70Q50 62 60 70':'M36 60Q50 76 64 60'}" fill="none" stroke="#2b1d4e" stroke-width="4" stroke-linecap="round"/></svg>`;
+function pz(n,k,tap){let s='';const P=a=>[(50+46*Math.cos(a)).toFixed(2),(50+46*Math.sin(a)).toFixed(2)];
+ for(let i=0;i<n;i++){const [x0,y0]=P((-90+i*360/n)*Math.PI/180),[x1,y1]=P((-90+(i+1)*360/n)*Math.PI/180);s+=`<path class="sl${i<k?' on':''}" data-i="${i}" d="M50 50L${x0} ${y0}A46 46 0 0 1 ${x1} ${y1}Z"/>`}
+ return `<svg class="pz${tap?' tap':''}" viewBox="0 0 100 100" role="img" aria-label="Pizza ${n} irisan, ${k} berwarna">${s}<circle cx="50" cy="50" r="47" fill="none" stroke="#c98b3c" stroke-width="4" pointer-events="none"/></svg>`}
+const pc=(n,k)=>`<div class="pc">${pz(n,k)}<div>${fr(k,n)}</div></div>`;
+
+let NM='Teman',total=0;
+$('#mbig').innerHTML=mas();$('#msm').innerHTML=mas();
+function say(t,m){$('#say').textContent=t;$('#msm').innerHTML=mas(m)}
+function add(n){total+=n;const s=$('#stars');s.textContent='⭐ '+total;s.classList.remove('pop');void s.offsetWidth;s.classList.add('pop');
+ if(total>=10&&total-n<10)say('Hore '+NM+'! Kamu sudah Juara Pecahan! 🏆')}
+$('#start').onclick=()=>{buzz();NM=($('#nm').value.trim()||'Teman');$('#welcome').hidden=true;$('#app').hidden=false;say('Halo '+NM+'! Mulai dari Materi ya. 😊');window.scrollTo(0,0)};
+
+const tabs=[['📖','Materi'],['🧪','Lab'],['🎮','Main']];
+$('#nav').innerHTML=tabs.map((t,i)=>`<button role="tab" aria-selected="${i===0}" data-i="${i}"><span>${t[0]}</span>${t[1]}</button>`).join('');
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{buzz();document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected',x===b));
+ document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('on',i===+b.dataset.i));window.scrollTo(0,0);
+ if(+b.dataset.i===2)hub();if(+b.dataset.i===1)say('Coba ubah angkanya sesukamu!')});
+
+/* Materi */
+const M=[
+ {t:'Pecahan itu apa?',h:`<div class="pair">${pc(4,3)}</div><p>Pizza dipotong menjadi 4 irisan sama besar, kamu makan 3. Ditulis ${fr(3,4)}.</p><p>Angka bawah (<b>penyebut</b>) adalah jumlah irisan. Angka atas (<b>pembilang</b>) adalah irisan yang diambil.</p>`,s:'Bagian pizza harus sama besar, ya!'},
+ {t:'Apa itu pecahan senilai?',h:`<div class="pair">${pc(2,1)}${pc(4,2)}${pc(8,4)}</div><p>${fr(1,2)}, ${fr(2,4)}, dan ${fr(4,8)} tulisannya beda, tetapi bagian berwarnanya sama luas. Itulah <b>pecahan senilai</b>.</p>`,s:'Beda tulisan, sama besar!'},
+ {t:'Cara mencarinya',h:`<p>Kali atau bagi pembilang dan penyebut dengan angka yang <b>sama</b> (bukan nol).</p><div class="eq">${fr(2,3)} = ${fr('2×2','3×2')} = ${fr(4,6)}</div><div class="eq">${fr(6,9)} = ${fr('6÷3','9÷3')} = ${fr(2,3)}</div><p>Setiap irisan dibelah (atau digabung) sama banyak, jadi luasnya tetap.</p>`,s:'Kuncinya: pembilang dan penyebut diperlakukan sama.'},
+ {t:'Awas, jebakan!',h:`<ul class="trap"><li>Ditambah angka yang sama? ${fr(1,3)} dan ${fr(2,4)} tidak senilai.</li><li>Hanya penyebut yang dikali? ${fr(1,3)} dan ${fr(1,6)} tidak senilai.</li><li>Penyebut besar bukan berarti pecahan besar: ${fr(1,8)} lebih kecil dari ${fr(1,4)}.</li></ul><p>Sudah siap? Buka tab <b>Lab</b> dan <b>Main</b>.</p>`,s:'Sudah paham? Ayo main!'}
+];
+let mi=0;
+function mat(){const m=M[mi];$('#mat').innerHTML=`<h2>${m.t}</h2>${m.h}<div class="dots">${M.map((_,i)=>`<i class="${i===mi?'on':''}"></i>`).join('')}</div><div class="nv"><button class="go" id="pv" ${mi?'':'disabled'}>Kembali</button><button class="go pk" id="nx2">${mi===M.length-1?'Selesai ✔':'Lanjut'}</button></div>`;
+ $('#pv').onclick=()=>{mi--;buzz();mat();say(M[mi].s)};$('#nx2').onclick=()=>{buzz();if(mi<M.length-1){mi++;mat();say(M[mi].s)}else{say('Hebat '+NM+'! Coba Lab atau Main.');add(1)}}}
+mat();
+
+/* Lab */
+let B=4,A=1,K=2;
+const stp=(id,l,v)=>`<div class="step"><span>${l}</span><button data-id="${id}" data-d="-1" aria-label="Kurangi ${l}">−</button><b>${v}</b><button data-id="${id}" data-d="1" aria-label="Tambah ${l}">+</button></div>`;
+function lab(){const mk=Math.max(1,Math.floor(24/B));K=Math.min(K,mk);A=Math.min(A,B);
+ $('#lab').innerHTML=stp('b','Jumlah irisan',B)+stp('k','Dibelah jadi (kali)',K)+`<div class="pair"><div class="pc">${pz(B,A,true)}<div>${fr(A,B)}</div></div><div class="pc">${pz(B*K,A*K)}<div>${fr(A*K,B*K)}</div></div></div><div class="eq">${fr(A,B)} = ${fr(A+'×'+K,B+'×'+K)} = ${fr(A*K,B*K)}</div><p class="say">${K===1?'Naikkan angka “Dibelah jadi” untuk membelah irisan.':'Irisan makin banyak dan kecil, tetapi luas berwarna tetap sama. Pecahan senilai!'}</p><button class="go" id="rd">🎲 Acak angka</button>`;
+ $('#lab').querySelectorAll('.step button').forEach(b=>b.onclick=()=>{buzz();const d=+b.dataset.d;if(b.dataset.id==='b'){B=Math.min(12,Math.max(2,B+d))}else K=Math.min(mk,Math.max(1,K+d));lab()});
+ $('#lab').querySelectorAll('.tap .sl').forEach(p=>p.onclick=()=>{buzz();const i=+p.dataset.i;A=(i+1===A)?Math.max(1,i):i+1;lab()});
+ $('#rd').onclick=()=>{B=r(2,8);A=r(1,B);K=r(2,3);lab()}}
+lab();
+
+/* Main */
+const games=[['🧩','Pasangan Senilai',gMatch],['✏️','Isi Kotak',gFill],['🕵️','Detektif',gDet],['⚖️','Mana Lebih Besar',gCmp]];
+function hub(){$('#gm').innerHTML=`<h2>Pilih permainan</h2><p class="hint">Angkanya selalu berganti, jadi bisa dimainkan berulang.</p><div class="grid">${games.map((g,i)=>`<button class="tile c${i}" data-i="${i}"><span>${g[0]}</span>${g[1]}</button>`).join('')}</div>`;
+ $('#gm').querySelectorAll('.tile').forEach(t=>t.onclick=()=>{buzz();games[+t.dataset.i][2]()})}
+const back=`<button class="chip bk" data-bk>← Menu</button>`;
+document.addEventListener('click',e=>{if(e.target.closest('[data-bk]')){buzz();hub()}});
+function fb(ok,msg,nextLbl,fn){$('#fb').innerHTML=`<p class="say ${ok?'':'no'}">${ok?'Tepat! ':'Belum tepat. '}${msg}</p><button class="go pk" id="nx">${nextLbl}</button>`;$('#nx').onclick=fn;say(ok?'Pintar, '+NM+'! ⭐':'Tidak apa-apa, ayo lihat alasannya.',ok?'ok':'no');if(ok)add(1)}
+
+function gMatch(){
+ const bs=shuf([[1,2],[1,3],[2,3],[3,4],[1,4],[2,5],[3,5],[1,5]]).slice(0,4);let cs=[];
+ bs.forEach((x,g)=>{const k1=r(1,2),k2=k1+r(1,2);cs.push({g,t:'t',a:x[0]*k1,b:x[1]*k1},{g,t:'p',a:x[0]*k2,b:x[1]*k2})});
+ cs=shuf(cs);let open=[],done=new Set(),mv=0,lock=false;
+ const draw=()=>{$('#gm').innerHTML=back+`<h2>Pasangan senilai</h2><p class="hint">Ketuk dua kartu yang nilainya sama. Langkah: ${mv}</p><div class="mg">${cs.map((c,i)=>{const up=open.includes(i)||done.has(i);return `<button class="mc${up?' up':''}${done.has(i)?' ok':''}" data-i="${i}" aria-label="Kartu ${i+1}">${up?(c.t==='t'?fr(c.a,c.b):pz(c.b,c.a)):'❓'}</button>`}).join('')}</div>${done.size===8?`<p class="say">Semua pasangan ketemu dalam ${mv} langkah!</p><button class="go pk" id="ag">Main lagi</button>`:''}`;
+  $('#gm').querySelectorAll('.mc').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(lock||done.has(i)||open.includes(i))return;buzz();open.push(i);draw();
+   if(open.length===2){mv++;lock=true;setTimeout(()=>{const [x,y]=open,ok=cs[x].g===cs[y].g&&cs[x].t!==cs[y].t;if(ok){done.add(x);done.add(y);add(1);say(done.size===8?'Hebat '+NM+'! Semua cocok!':'Cocok! Senilai!','ok')}else say('Belum senilai, coba lagi.','no');open=[];lock=false;draw()},800)}});
+  const ag=$('#ag');if(ag)ag.onclick=gMatch};draw()}
+
+function gFill(c){
+ let a,b,d,md;if(c){a=c.a;b=c.b;d=c.d;md='n'}else{b=r(2,6);a=r(1,b-1);d=b*r(2,4);md=Math.random()<.7?'n':'d'}
+ const k=d/b,ans=md==='n'?a*k:d;let v=1;
+ $('#gm').innerHTML=back+`<h2>Isi kotak</h2><div class="q eq">${md==='n'?fr(a,b)+' = '+fr('?',d):fr(a,b)+' = '+fr(a*k,'?')}</div><div class="step"><span>Jawabanmu</span><button id="mn" aria-label="Kurangi">−</button><b id="v">1</b><button id="pl" aria-label="Tambah">+</button></div><button class="go" id="ck">Periksa</button><button class="chip" id="hn" style="margin-top:10px">💡 Lihat pizza</button><div id="hp"></div><div id="fb"></div>
+ <details><summary>Ganti angka sendiri</summary><p class="hint">Pecahan awal a/b = ?/d. Penyebut baru (d) harus kelipatan b, maksimal 24.</p><div class="inp"><input id="ia" type="number" min="1" placeholder="a" aria-label="a"><input id="ib" type="number" min="2" placeholder="b" aria-label="b"><input id="id" type="number" min="2" placeholder="d" aria-label="d"></div><button class="chip" id="us">Pakai angka ini</button><div id="er"></div></details>`;
+ const sv=n=>{v=Math.max(1,Math.min(60,n));$('#v').textContent=v};
+ $('#mn').onclick=()=>{buzz();sv(v-1)};$('#pl').onclick=()=>{buzz();sv(v+1)};
+ $('#hn').onclick=()=>{$('#hp').innerHTML=`<div class="pair" style="margin-top:10px">${pc(b,a)}${pc(d,a*k)}</div>`};
+ $('#ck').onclick=()=>{buzz();$('#ck').disabled=true;const ok=v===ans;fb(ok,md==='n'?`${d} ÷ ${b} = ${k}, jadi pembilang dikali ${k}: ${a} × ${k} = ${a*k}.`:`${a*k} ÷ ${a} = ${k}, jadi penyebut dikali ${k}: ${b} × ${k} = ${d}.`,'Soal baru',()=>gFill())};
+ $('#us').onclick=()=>{const x=+$('#ia').value,y=+$('#ib').value,z=+$('#id').value;
+  if(Number.isInteger(x)&&Number.isInteger(y)&&Number.isInteger(z)&&x>=1&&y>=2&&x<y&&z>y&&z<=24&&z%y===0)gFill({a:x,b:y,d:z});else $('#er').innerHTML='<p class="say no">Pastikan a lebih kecil dari b, dan d kelipatan b (maksimal 24).</p>'}}
+
+function gDet(){
+ const nm=shuf(['Budi','Ani','Dedi','Sinta','Rina'])[0],t=r(0,2),b=r(3,5),a=r(1,b-2),k=r(2,3),u=r(1,2);
+ let R,why,ok,cl;
+ if(t===0){R=[a+u,b+u];ok=false;cl=`karena kedua angka ditambah ${u}.`;why=`Menambah angka yang sama mengubah luas. Pecahan senilai didapat dengan mengali atau membagi.`}
+ else if(t===1){R=[a,b*k];ok=false;cl=`karena penyebutnya dikali ${k}.`;why=`Pembilang juga harus dikali ${k}. Yang senilai adalah ${fr(a*k,b*k)}.`}
+ else{R=[a*k,b*k];ok=true;cl=`karena pembilang dan penyebut dikali ${k}.`;why=`Betul, keduanya dikali bilangan yang sama.`}
+ $('#gm').innerHTML=back+`<h2>Detektif pecahan</h2><div class="q">${nm}: “${fr(a,b)} = ${fr(R[0],R[1])} ${cl}”</div><div class="pair">${pc(b,a)}${pc(R[1],R[0])}</div><div class="opts"><button class="opt" data-v="1">Benar</button><button class="opt" data-v="0">Salah</button></div><div id="fb"></div>`;
+ $('#gm').querySelectorAll('.opt').forEach(o=>o.onclick=()=>{buzz();const g=o.dataset.v==='1',right=g===ok;$('#gm').querySelectorAll('.opt').forEach(x=>{x.disabled=true;if((x.dataset.v==='1')===ok)x.classList.add('right');else if(x===o)x.classList.add('wrong')});fb(right,why,'Kasus baru',gDet)})}
+
+function gCmp(){
+ let L,Rr,ans,why;
+ if(Math.random()<.7){const a=r(1,3),b1=r(a+1,7);let b2=r(a+1,9);while(b2===b1)b2=r(a+1,9);L=[a,b1];Rr=[a,b2];ans=b1<b2?0:2;why=`Pembilang sama. Penyebut lebih besar berarti pizza dipotong lebih banyak, jadi irisannya lebih kecil.`}
+ else{const b=r(2,5),a=r(1,b-1),k=r(2,3);L=[a,b];Rr=[a*k,b*k];ans=1;why=`${fr(a,b)} = ${fr(a+'×'+k,b+'×'+k)} = ${fr(a*k,b*k)}. Luasnya sama.`}
+ if(Math.random()<.5&&ans!==1){const t=L;L=Rr;Rr=t;ans=2-ans}
+ $('#gm').innerHTML=back+`<h2>Mana lebih besar?</h2><p class="hint">Ketuk pizza dengan bagian berwarna lebih luas.</p><div class="pair"><button class="pb" data-v="0">${pz(L[1],L[0])}<div>${fr(L[0],L[1])}</div></button><button class="pb" data-v="2">${pz(Rr[1],Rr[0])}<div>${fr(Rr[0],Rr[1])}</div></button></div><button class="go" data-v="1">Sama besar</button><div id="fb"></div>`;
+ $('#gm').querySelectorAll('[data-v]').forEach(o=>o.onclick=()=>{buzz();$('#gm').querySelectorAll('[data-v]').forEach(x=>x.disabled=true);fb(+o.dataset.v===ans,why,'Soal baru',gCmp)})}
+hub();
+</script>
+</body>
+</html>
